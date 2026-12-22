@@ -102,9 +102,7 @@ export const replaceVariablesInMessage = ({
 }) => {
   // @ts-ignore
   return message?.replace(MESSAGE_VARIABLES_REGEX, (_, replace) => {
-    return variables[replace.trim()]
-      ? variables[replace.trim().toLowerCase()]
-      : '';
+    return variables[replace.trim()] || '';
   });
 };
 

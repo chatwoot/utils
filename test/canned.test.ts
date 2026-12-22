@@ -68,6 +68,20 @@ describe('#replaceVariablesInMessage', () => {
       'Please dm me at '
     );
   });
+
+  it('returns the value of a custom attribute with capital letters in its key', () => {
+    const message =
+      'You are on the {{contact.custom_attribute.pricingPlan}} plan';
+    expect(
+      replaceVariablesInMessage({
+        message,
+        variables: {
+          ...variables,
+          'contact.custom_attribute.pricingPlan': 'paid',
+        },
+      })
+    ).toBe('You are on the paid plan');
+  });
 });
 
 describe('#getFirstName', () => {
