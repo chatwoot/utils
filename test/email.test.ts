@@ -236,6 +236,25 @@ describe('getRecipients', () => {
         );
         expect(result.bcc).not.toContain(conversationContact);
       });
+
+      test('should exclude the contact, inbox and forward-to emails from "bcc" regardless of case', () => {
+        const lastEmail = createIncomingEmail({
+          from: ['sender@example.com'],
+          bcc: [
+            'Contact@Example.com',
+            'INBOX@EXAMPLE.COM',
+            'ForwardTo@Example.com',
+            'Other@Example.com',
+          ],
+        });
+        const result = getRecipients(
+          lastEmail,
+          conversationContact,
+          inboxEmail,
+          forwardToEmail
+        );
+        expect(result.bcc).toEqual(['Other@Example.com']);
+      });
     });
 
     describe('From is Null', () => {
@@ -332,6 +351,25 @@ describe('getRecipients', () => {
           forwardToEmail
         );
         expect(result.bcc).not.toContain(conversationContact);
+      });
+
+      test('should exclude the contact, inbox and forward-to emails from "bcc" regardless of case', () => {
+        const lastEmail = createOutgoingEmail({
+          to: ['recipient@example.com'],
+          bcc: [
+            'Contact@Example.com',
+            'INBOX@EXAMPLE.COM',
+            'ForwardTo@Example.com',
+            'Other@Example.com',
+          ],
+        });
+        const result = getRecipients(
+          lastEmail,
+          conversationContact,
+          inboxEmail,
+          forwardToEmail
+        );
+        expect(result.bcc).toEqual(['Other@Example.com']);
       });
     });
 

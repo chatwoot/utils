@@ -92,7 +92,8 @@ export function getRecipients(
 
   // Process BCC: Remove conversation contact from bcc as it is already in cc
   bcc = (emailAttributes.bcc || []).filter(
-    emailAddress => emailAddress !== conversationContact
+    emailAddress =>
+      emailAddress.toLowerCase() !== conversationContact?.toLowerCase()
   );
 
   // Filter out undesired emails from cc:
@@ -122,8 +123,7 @@ export function getRecipients(
 
   bcc = bcc.filter(email => {
     if (
-      email === inboxEmail ||
-      email === forwardToEmail ||
+      inboxEmails.includes(email.toLowerCase()) ||
       replyUUIDPattern.test(email)
     ) {
       return false;
